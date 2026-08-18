@@ -83,7 +83,7 @@ Se propone desarrollar y validar una plataforma fotónica de sensado para impres
 
 El scanCONTROL mide sin contacto el perfil transversal del cordón y permite reconstruir variables como ancho $w$, altura $h$, área transversal $A$, posición lateral $x_c$ y mapa de alturas $z(x,y)$. El equipo cotizado por Micro-Epsilon incorpora el controlador dentro del propio cabezal y puede entregar perfiles calibrados/nubes de puntos por GigE Vision. En esta propuesta \textbf{no se adquiere la licencia SMART Automation}; la extracción de métricas y la IA se ejecutarán en la Kria.
 
-Para el Reto 3 se define una \textbf{arquitectura objetivo escalable de 16 FBG activas por espécimen}: ocho para deformación longitudinal $\varepsilon_y$, cuatro para deformación transversal $\varepsilon_x$ y cuatro para temperatura $T(x,t)$. Como estrategia de confiabilidad experimental, la opción ampliada contempla además \textbf{16 FBG adicionales de apoyo}, con la misma distribución funcional, para disponer de repuestos, realizar calibraciones previas, instrumentar probetas de control y repetir ensayos en los que la fibra quede embebida de forma no recuperable. Por tanto, la compra ampliada considera \textbf{32 FBG en total: 16 activas + 16 de apoyo}. En paralelo, para mantener una alternativa dentro del techo de \COP\,125 millones, el \textbf{demostrador base} se formula con el \textbf{Starter Kit estándar de Sentea}, que incluye una fibra GFRP con tres FBG y una fibra PI con tres FBG. Las FBG de strain se proponen sobre fibra protegida con \textbf{GFRP de \SI{0.5}{mm}} de diámetro; para temperatura se plantea la fibra PI de \SI{0.155}{mm} mecánicamente desacoplada mediante un microtubo o solución equivalente recomendada por Sentea.
+Para el Reto 3 se define una \textbf{arquitectura objetivo escalable de 16 FBG activas por espécimen}: ocho para deformación longitudinal $\varepsilon_y$, cuatro para deformación transversal $\varepsilon_x$ y cuatro para temperatura $T(x,t)$. Sin embargo, para mantener el presupuesto total dentro del techo de \COP\,125 millones, el \textbf{demostrador base} se formula con el \textbf{Starter Kit estándar de Sentea}, que incluye una fibra GFRP con tres FBG y una fibra PI con tres FBG. Esta configuración de seis puntos permite validar la correlación strain--temperatura--geometría en una primera campaña y deja la arquitectura de 16 puntos como expansión técnica cuando exista una cotización custom favorable o recursos adicionales. Las FBG de strain se proponen sobre fibra protegida con \textbf{GFRP de \SI{0.5}{mm}} de diámetro; para temperatura se plantea la fibra PI de \SI{0.155}{mm} mecánicamente desacoplada mediante un microtubo o solución equivalente recomendada por Sentea.
 
 La novedad científica se concentra en establecer una correlación espacio-temporal entre:
 \begin{equation}
@@ -92,7 +92,7 @@ La novedad científica se concentra en establecer una correlación espacio-tempo
 y determinar si la geometría observada durante los primeros minutos y horas contiene información predictiva sobre contracción posterior, anisotropía, estabilidad de capas y riesgo de defecto.
 
 \begin{tcolorbox}[colback=verdesuave,colframe=azulUN,title=Decisión de arquitectura]
-Se mantienen dos escenarios. \textbf{Escenario base:} scanCONTROL LLT8500-100 + Sentea DM-4120 Starter Kit estándar + 6 FBG activas + Kria KV260, compatible con el techo de financiación actual. \textbf{Escenario ampliado:} DM-4120 + 16 FBG activas $(8\,\varepsilon_y+4\,\varepsilon_x+4\,T)$ + 16 FBG adicionales de apoyo, para un total de 32 FBG adquiridas. Esta segunda opción es técnicamente preferible para una campaña experimental completa, pero queda sujeta a la cotización custom final de Sentea y/o recursos complementarios.
+La configuración económica recomendada es scanCONTROL LLT8500-100 + Sentea DM-4120 Starter Kit estándar + 6 FBG activas + Kria KV260. La arquitectura de 16 puntos se conserva como diseño escalable de segunda etapa. Una expansión a 16 o 32 FBG sólo se ejecutará si la cotización custom de Sentea y/o recursos adicionales lo permiten.
 \end{tcolorbox}
 
 \section{Objetivos}
@@ -105,7 +105,7 @@ Desarrollar y validar un sistema fotónico inteligente para medir en tiempo real
 \item Integrar el perfilómetro Micro-Epsilon LLT8500-100 con una Kria KV260 mediante Gigabit Ethernet/GigE Vision para adquirir perfiles calibrados $x$--$z$.
 \item Implementar en la Kria algoritmos para calcular $w$, $h$, $A$, $x_c$, desviación respecto a referencia y mapas $z(x,y)$.
 \item Desarrollar una CNN para clasificación de patrones geométricos: sobre-extrusión, sub-extrusión, colapso lateral, discontinuidad, desplazamiento y otros defectos que se definan experimentalmente.
-\item Instrumentar cordones con una red FBG multipunto de 16 sensores activos: $8\,\varepsilon_y + 4\,\varepsilon_x + 4\,T$, y disponer en el escenario ampliado de un segundo juego equivalente de 16 FBG de apoyo para calibración, reposición y réplicas.
+\item Instrumentar cordones con una red FBG multipunto de 16 sensores: $8\,\varepsilon_y + 4\,\varepsilon_x + 4\,T$.
 \item Caracterizar la transferencia de strain entre concreto, recubrimiento GFRP y FBG, y realizar compensación térmica local.
 \item Medir la evolución temporal de $w(t)$, $h(t)$ y $A(t)$ y correlacionarla con $\varepsilon_x(t)$, $\varepsilon_y(t)$ y $T(t)$.
 \item Construir un modelo predictivo que relacione parámetros de impresión, geometría inicial y evolución FBG con contracción y calidad posterior.
@@ -271,7 +271,7 @@ Uso propuesto & referencia térmica ultrafina, con desacople mecánico & strain 
 
 La GFRP es preferida para strain debido a su protección y a que Sentea la orienta a aplicaciones civiles y embebido en concreto. Su diámetro de \SI{0.5}{mm} representa sólo 2,5\% de una capa de \SI{20}{mm} de altura, por lo que se espera baja invasividad; este supuesto debe verificarse mediante comparación de especímenes instrumentados/no instrumentados.
 
-\subsection{Arquitectura ampliada de 16 FBG activas}
+\subsection{Distribución base de 16 FBG}
 
 Se propone una estructura experimental con \textbf{cuatro estaciones} espaciales $P_1\ldots P_4$ separadas inicialmente \SIrange{200}{250}{mm}. En cada estación se miden dos deformaciones longitudinales, una transversal y una temperatura:
 
@@ -299,90 +299,16 @@ CH4 & PI \SI{0.155}{mm} + aislamiento mecánico & 4 & $T(P_i,t)$ para compensaci
 
 La separación de \SI{250}{mm} es coherente con la geometría ilustrada en el Starter Kit, pero no se considera obligatoria: se solicitará a Sentea una configuración personalizada ajustada a la longitud real de los especímenes. Para un espécimen de aproximadamente \SI{1}{m}, cuatro estaciones a \SI{250}{mm} proporcionan una cobertura adecuada; para elementos mayores se puede aumentar el espaciado.
 
-\subsection{Reserva técnica: 16 FBG adicionales de apoyo (32 FBG adquiridas)}
+\subsection{Configuración económica de validación con el Starter Kit estándar}
 
-La opción ampliada no propone utilizar necesariamente 32 FBG simultáneamente en un único espécimen. Se propone adquirir \textbf{dos juegos funcionalmente equivalentes de 16 FBG}: un juego primario para instrumentación y un segundo juego de apoyo. La distribución total sería:
-\begin{equation}
-\boxed{32\;\mathrm{FBG}=2\times(8\,\varepsilon_y+4\,\varepsilon_x+4\,T)}.
-\end{equation}
+El Starter Kit estándar incorpora seis puntos FBG activos: tres en la fibra GFRP y tres en la fibra PI. Esta configuración se propone como fase de validación de bajo costo:
+\begin{itemize}
+\item \textbf{GFRP-FBG1 y GFRP-FBG2:} strain longitudinal $\varepsilon_y$ en dos estaciones espaciales;
+\item \textbf{GFRP-FBG3:} strain transversal $\varepsilon_x$ en una tercera estación o en un espécimen de validación dedicado;
+\item \textbf{PI-FBG1, PI-FBG2 y PI-FBG3:} temperatura local en tres estaciones, usando desacoplamiento mecánico para minimizar transferencia de strain.
+\end{itemize}
 
-El \textbf{juego primario de 16 FBG} se instala en cuatro estaciones $P_1\ldots P_4$ y se utiliza para la adquisición simultánea de strain longitudinal, strain transversal y temperatura. El \textbf{juego de apoyo de 16 FBG} se conserva para cuatro funciones críticas: (i) reemplazo por daño durante colocación, impresión o curado; (ii) calibración previa de sensibilidad y transferencia de strain; (iii) instrumentación de probetas de control o réplicas; y (iv) repetición de campañas experimentales, dado que una fibra embebida en concreto puede quedar no recuperable al finalizar el ensayo.
-
-\begin{table}[H]
-\centering
-\caption{Distribución de las 32 FBG consideradas en la opción ampliada.}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{0.22\textwidth}p{0.18\textwidth}p{0.17\textwidth}X}
-\toprule
-Juego & Cantidad & Distribución & Uso \\
-\midrule
-Primario - activo & 16 FBG & $8\,\varepsilon_y+4\,\varepsilon_x+4\,T$ & Instrumentación completa de un espécimen en cuatro estaciones espaciales \\
-Apoyo / reserva & 16 FBG & $8\,\varepsilon_y+4\,\varepsilon_x+4\,T$ & Repuestos, calibración, probetas de control, réplicas y reemplazo de sensores embebidos \\
-\midrule
-Total adquirido & \textbf{32 FBG} & \textbf{24 de strain + 8 de temperatura} & Dos juegos completos equivalentes \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.94\textwidth]{layout_32fbg_active_backup.png}
-\caption{Estrategia de 32 FBG: 16 sensores activos para el espécimen instrumentado y 16 sensores adicionales de apoyo con la misma distribución funcional. El segundo juego no requiere ocupar simultáneamente el rango espectral del primero cuando se utiliza como reserva o en probetas independientes.}
-\label{fig:layout32}
-\end{figure}
-
-Esta estrategia reduce el riesgo de interrupción del proyecto por rotura de fibra o pérdida de un sensor. También permite determinar la repetibilidad entre sensores y separar variaciones debidas al concreto de variaciones propias del proceso de encapsulado. El DM-4120 continúa siendo el mismo interrogador de cuatro canales; por tanto, el incremento económico de esta opción corresponde principalmente a la fabricación de fibras FBG adicionales y su terminación, no a la compra de un segundo interrogador. Si en algún ensayo se pretendiera interrogar más de 16 FBG simultáneamente, la separación espectral, el rango de longitudes de onda y la configuración exacta deberán validarse con Sentea.
-
-\subsection{Versión compacta de 6 FBG con el Starter Kit estándar}
-
-El Starter Kit estándar incorpora seis puntos FBG activos: tres en la fibra GFRP y tres en la fibra PI. Para la \textbf{fase económica de validación} se propone una configuración más robusta y fácil de interpretar que la red de 16 puntos: 
-\begin{equation}
-\boxed{3\,\varepsilon_y + 3\,T}
-\end{equation}
-es decir, \textbf{tres FBG GFRP dedicadas a strain longitudinal} y \textbf{tres FBG PI dedicadas a temperatura}.
-
-La justificación es experimental: con sólo seis puntos disponibles, conviene priorizar la medición de la contracción longitudinal interna del cordón mediante FBG y dejar la información transversal a cargo del scanCONTROL, que ya entrega con alta resolución el ancho $w(t)$, la altura $h(t)$ y el área transversal $A(t)$. Así, la red compacta de seis FBG se utiliza para correlacionar
-\begin{equation}
-\varepsilon_y^{\mathrm{FBG}}(t)
-\longleftrightarrow
-\varepsilon_x^{\mathrm{geom}}(t)=\frac{w(t)-w_0}{w_0},
-\qquad
-\varepsilon_z^{\mathrm{geom}}(t)=\frac{h(t)-h_0}{h_0}.
-\end{equation}
-
-\begin{table}[H]
-\centering
-\caption{Distribución compacta propuesta para 6 FBG del Starter Kit estándar.}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{0.17\textwidth}p{0.18\textwidth}p{0.15\textwidth}X}
-\toprule
-Canal / fibra & Tipo de fibra & N.º FBG & Función propuesta \\
-\midrule
-GFRP & \SI{0.5}{mm} & 3 & Strain longitudinal $\varepsilon_y$ en tres estaciones espaciales $P_1$, $P_2$ y $P_3$ \\
-PI + desacoplamiento mecánico & \SI{0.155}{mm} & 3 & Temperatura local $T(P_i,t)$ en las mismas tres estaciones, para compensación térmica \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.94\textwidth]{layout_6fbg_compact.png}
-\caption{Versión compacta con 6 FBG del Starter Kit estándar: tres FBG GFRP para strain longitudinal y tres FBG PI para temperatura. En cada estación $P_i$ se mide una pareja local $(\varepsilon_y, T)$ y el scanCONTROL aporta simultáneamente $w(t)$, $h(t)$ y $A(t)$.}
-\label{fig:layout6}
-\end{figure}
-
-En esta configuración, las tres FBG GFRP se colocan longitudinalmente entre dos cordones consecutivos y quedan encapsuladas por la capa superior. Las tres FBG PI se ubican paralelas a las GFRP, pero dentro de un microtubo o solución equivalente que las mantenga térmicamente acopladas al concreto y mecánicamente desacopladas de la deformación. Se forman así tres \textbf{estaciones de medición local} separadas inicialmente entre \SIrange{150}{250}{mm}, evitando los extremos del espécimen para minimizar efectos de borde.
-
-La corrección térmica local se realiza emparejando cada medición de strain con su temperatura más cercana:
-\begin{equation}
-\Delta\lambda_{S,i}=K_{\varepsilon}\,\varepsilon_{y,i}+K_T\,\Delta T_i,
-\qquad
-\Delta\lambda_{T,i}\approx K_T\,\Delta T_i,
-\end{equation}
-por lo que, tras calibración,
-\begin{equation}
-\varepsilon_{y,i}(t)=\frac{\Delta\lambda_{S,i}(t)-\alpha_T\,\Delta\lambda_{T,i}(t)}{K_{\varepsilon}}.
-\end{equation}
-
-Con esta instrumentación se valida la metodología central del proyecto: medir simultáneamente el desplazamiento espectral FBG y la evolución del perfil del cordón con scanCONTROL durante el secado. La arquitectura ampliada de 16 puntos permanece como referencia de escalamiento una vez validada la técnica y obtenida una cotización custom favorable.
+Con esta instrumentación se puede validar la metodología central del proyecto: medir simultáneamente el desplazamiento espectral FBG y la evolución del perfil del cordón con scanCONTROL durante el secado. La arquitectura ampliada de 16 puntos permanece como referencia para escalamiento una vez validada la técnica.
 
 \subsection{Colocación entre cordones}
 
@@ -598,8 +524,8 @@ La DPU no se utilizará para estimar directamente el ancho cuando existe una med
 \item usar el OSA Yokogawa disponible para inspeccionar espectros FBG y detectar chirp, pérdida o deformación de picos durante el embebido.
 \end{itemize}
 
-\subsection{Fase 3 -- red de 16 sensores activos y juego de apoyo}
-Implementar cuatro estaciones separadas \SIrange{200}{250}{mm} y registrar simultáneamente $\varepsilon_y$, $\varepsilon_x$, $T$, $w$, $h$, $A$ y condiciones ambientales. En el escenario ampliado se dispondrá de un segundo juego equivalente de 16 FBG para calibración, reposición, probetas de control y repetición de ensayos, completando 32 FBG adquiridas.
+\subsection{Fase 3 -- red de 16 sensores}
+Implementar cuatro estaciones separadas \SIrange{200}{250}{mm} y registrar simultáneamente $\varepsilon_y$, $\varepsilon_x$, $T$, $w$, $h$, $A$ y condiciones ambientales.
 
 \subsection{Fase 4 -- dataset e IA}
 Generar impresiones controladas con variaciones de $Q$, $v$, tiempo entre capas, humedad y mezcla. Construir mapas $z(x,y)$ y etiquetas de defecto para entrenar y cuantizar la CNN.
@@ -687,22 +613,8 @@ Con una tasa de planeación de \COP\,3.700/\EUR:
 \text{con 40\% de contingencia de importación} &\approx \boxed{\COP\,30,82\;\text{millones}}.
 \end{align}
 
-La arquitectura objetivo de 16 FBG se conserva como expansión técnica. En la opción ampliada se consideran además 16 FBG de apoyo, para un total de 32 FBG adquiridas.
-
-\section{Escenario ampliado: 16 FBG activas + 16 FBG de apoyo}
-
-A la fecha de elaboración de este documento no se dispone todavía de una cotización custom de Sentea para 32 FBG. Por ello, y sólo para planeación presupuestal, se adopta un intervalo preliminar de \EUR\,7.500--9.500 para el conjunto \textbf{DM-4120 + fibras custom con 32 FBG}, usando \EUR\,8.500 como valor central de formulación. Este valor \textbf{no corresponde a una oferta comercial del fabricante} y deberá sustituirse por la cotización oficial una vez recibida.
-
-Con \COP\,3.700/\EUR y 40\% de contingencia de importación:
-\begin{align}
-C_{Sentea,32}^{\mathrm{bajo}} &= \EUR\,7.500\times\COP\,3.700/\EUR\times1,40 \approx \COP\,38,85\;\text{millones},\\
-C_{Sentea,32}^{\mathrm{central}} &= \EUR\,8.500\times\COP\,3.700/\EUR\times1,40 \approx \boxed{\COP\,44,03\;\text{millones}},\\
-C_{Sentea,32}^{\mathrm{alto}} &= \EUR\,9.500\times\COP\,3.700/\EUR\times1,40 \approx \COP\,49,21\;\text{millones}.
-\end{align}
+La arquitectura objetivo de 16 FBG se conserva como expansión técnica, pero no se incluye en el presupuesto base. Si Sentea ofrece una configuración custom de 16 puntos con incremento moderado, podrá sustituirse el Starter Kit estándar usando ahorros de importación, descuentos académicos o recursos adicionales.
 \endgroup
-\newpage
-
-La razón para presupuestar 32 FBG y no únicamente 16 es que el embebido entre cordones introduce riesgo mecánico y, en muchos ensayos, el sensor queda ligado permanentemente a la probeta. Un juego adicional completo permite mantener la misma matriz de medición $8\,\varepsilon_y+4\,\varepsilon_x+4\,T$ en réplicas y evita que la pérdida de una fibra detenga la campaña experimental.
 
 \section{Presupuesto}
 
@@ -722,21 +634,12 @@ C_{scanner}=\EUR\,8.787,54\times\COP\,3.700/\EUR\times1,40
 \approx\boxed{\COP\,45,52\;\text{millones}}.
 \end{equation}
 
-\subsection{Sistema Sentea Starter Kit - opción base de 6 FBG}
+\subsection{Sistema Sentea Starter Kit}
 
 \begin{equation}
-C_{Sentea,6}=\EUR\,5.950\times\COP\,3.700/\EUR\times1,40
+C_{Sentea}=\EUR\,5.950\times\COP\,3.700/\EUR\times1,40
 \approx\boxed{\COP\,30,82\;\text{millones}}.
 \end{equation}
-
-\subsection{Sistema Sentea custom - opción ampliada de 32 FBG}
-
-Para comparar de forma explícita con la opción base, se utiliza el valor central preliminar de \EUR\,8.500 para el DM-4120 con 32 FBG custom (16 activas + 16 de apoyo):
-\begin{equation}
-C_{Sentea,32}=\EUR\,8.500\times\COP\,3.700/\EUR\times1,40
-\approx\boxed{\COP\,44,03\;\text{millones}}.
-\end{equation}
-El valor es una \textbf{estimación de planeación} y no una cotización de Sentea.
 
 \subsection{Personal a contratar}
 
@@ -783,37 +686,6 @@ Margen remanente aproximado & \textbf{0,66} \\
 \end{table}
 
 El presupuesto base entra dentro del techo disponible incluso aplicando de manera conservadora un 40\% de contingencia de importación tanto al scanner como al Starter Kit. El margen remanente es pequeño; por ello, los materiales OE Market se consideran \textbf{opcionales} y se adquirirán únicamente si se obtienen descuentos, si los costos reales de importación son inferiores a la contingencia o mediante recursos adicionales.
-
-\subsection{Presupuesto de la opción ampliada: 16 FBG activas + 16 de apoyo}
-
-La opción técnicamente más completa mantiene los dos profesionales técnicos durante 12 meses y sustituye el Starter Kit de 6 FBG por el sistema Sentea custom de 32 FBG. Con el valor central preliminar de \EUR\,8.500, el escenario es:
-
-\begin{table}[H]
-\centering
-\caption{Presupuesto de la opción ampliada con 32 FBG adquiridas.}
-\begin{tabularx}{\textwidth}{>{\bfseries}X r}
-\toprule
-Rubro & Estimación [M COP] \\
-\midrule
-Scanner LLT8500-100 + cables + cooling, con 40\% de contingencia & 45,52 \\
-Sentea DM-4120 + 32 FBG custom (16 activas + 16 apoyo), estimación central & 44,03 \\
-Profesional técnico 1, 12 meses & 24,00 \\
-Profesional técnico 2, 12 meses & 24,00 \\
-\midrule
-Total opción ampliada, sin OE Market & \textbf{137,55} \\
-Disponibilidad ARGOS + Universidad & \textbf{125,00} \\
-Recursos adicionales requeridos & \textbf{12,55} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Si además se adquiriera el carrito completo de OE Market estimado en \COP\,19,78 millones, el escenario ampliado completo sería:
-\begin{equation}
-C_{ampliado+OE}=137,55+19,78\approx\boxed{157,33\;\text{M COP}},
-\end{equation}
-con una diferencia de aproximadamente \COP\,32,33 millones frente a los \COP\,125 millones actualmente identificados. Por ello, la recomendación es presentar el escenario de 32 FBG como \textbf{opción técnica ampliada} y mantener los materiales OE Market como complementarios/negociables.
-
-El rango preliminar de precio Sentea produce un costo total del proyecto, sin OE Market, entre aproximadamente \COP\,132,37 millones (si el sistema cuesta \EUR\,7.500) y \COP\,142,73 millones (si cuesta \EUR\,9.500). Esta banda debe actualizarse inmediatamente cuando Sentea emita la cotización custom.
 
 \subsection{Distribución por fuente de financiación}
 
@@ -920,7 +792,7 @@ Ruptura de fibra en salida del concreto & pérdida de red & transición flexible
 
 \vspace{0.3em}
 \begin{tcolorbox}[colback=grisclaro,colframe=azulUN,title=Nota presupuestal]
-\small Las tasas de cambio y costos de importación son supuestos de formulación. El valor Micro-Epsilon procede de Q159173. Para la versión económica se adopta \EUR\,5.950 como referencia del Starter Kit estándar de Sentea, sujeto a confirmación comercial. La arquitectura de 16 FBG activas se mantiene como escalamiento técnico. La opción ampliada contempla 16 FBG adicionales de apoyo (32 adquiridas en total); su costo es una estimación de planeación hasta recibir cotización oficial de Sentea.
+\small Las tasas de cambio y costos de importación son supuestos de formulación. El valor Micro-Epsilon procede de Q159173. Para la versión económica se adopta \EUR\,5.950 como referencia del Starter Kit estándar de Sentea, sujeto a confirmación comercial. La arquitectura de 16 FBG se mantiene como escalamiento técnico y no como compromiso presupuestal de la fase base.
 \end{tcolorbox}
 
 \end{document}

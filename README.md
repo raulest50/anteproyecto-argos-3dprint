@@ -1,7 +1,7 @@
 # Propuesta ARGOS en LaTeX
 
 Proyecto LaTeX independiente que reproduce
-`Propuesta_ARGOS_scanCONTROL_Sentea_Kria_2026_6FBG_32FBG.pdf`.
+`Propuesta_ARGOS_scanCONTROL_Sentea_Kria_2026.pdf`.
 
 ## Estructura
 
